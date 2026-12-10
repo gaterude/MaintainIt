@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import TenantDashboard from "./pages/tenant/tenantDashboard.jsx";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -52,6 +53,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public home page: anyone can read it, no sign-in needed */}
+        <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
@@ -101,8 +104,8 @@ function App() {
           }
         />
 
-        {/* Anything unknown goes to login. Keep this last. */}
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        {/* Anything unknown goes to the home page. Keep this last. */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

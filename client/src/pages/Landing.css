@@ -1,0 +1,624 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap");
+
+/*
+  Landing page styles. Every class starts with "lp-" and sits under ".lp",
+  so nothing here can change the look of the dashboards.
+*/
+.lp {
+  --paper: #f4efe4;
+  --paper-2: #ede7d8;
+  --line: #d9d2c1;
+  --ink: #1c2433;
+  --muted: #4b5468;
+  --quiet: #5a6275;
+  --green: #166534;
+  --serif: "Fraunces", Georgia, serif;
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.lp *,
+.lp *::before,
+.lp *::after {
+  box-sizing: border-box;
+}
+
+/* :where() keeps these resets at zero strength, so any class below wins over them */
+.lp :where(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.lp :where(ul, ol) {
+  list-style: none;
+}
+
+.lp :where(a) {
+  color: inherit;
+}
+
+.lp a:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.lp-wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.lp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.lp-pad {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.lp h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  max-width: 720px;
+  text-wrap: balance;
+}
+
+.lp-sub {
+  margin-top: 12px;
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+/* ---------- Top bar ---------- */
+.lp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.lp-logo {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.lp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  font-size: 15px;
+}
+
+.lp-nav a {
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.lp-nav a:hover {
+  color: var(--green);
+}
+
+.lp-nav .lp-nav-cta {
+  font-weight: 600;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  padding: 10px 18px;
+}
+
+.lp-nav .lp-nav-cta:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Hero ---------- */
+.lp-hero {
+  padding-top: 64px;
+  padding-bottom: 88px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.lp-hero h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(44px, 7.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  max-width: 980px;
+  text-wrap: balance;
+}
+
+.lp-lead {
+  font-size: clamp(18px, 2vw, 22px);
+  color: var(--muted);
+  max-width: 720px;
+}
+
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.lp-btn {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 16px 28px;
+}
+
+.lp-btn:hover {
+  background: #14532d;
+}
+
+.lp-btn-light {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lp-btn-light:hover {
+  background: #fff;
+}
+
+.lp-link {
+  display: inline-block;
+  font-weight: 600;
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lp-link:hover {
+  color: var(--green);
+}
+
+.lp-small {
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+/* Browser-style frame used for every screenshot */
+.lp-shot {
+  background: #fff;
+  border: 1px solid #cfc7b3;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(28, 36, 51, 0.18);
+}
+
+.lp-shot-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  background: #e9e3d3;
+  border-bottom: 1px solid #d3cbb8;
+}
+
+.lp-shot-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bfb7a2;
+}
+
+.lp-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Three screenshots laid over each other: manager, fundi, tenant */
+.lp-collage {
+  position: relative;
+  margin-top: 28px;
+  padding-bottom: 14%;
+}
+
+.lp-collage-fundi {
+  position: absolute;
+  right: -1%;
+  bottom: 0;
+  width: 46%;
+}
+
+.lp-collage-tenant {
+  position: absolute;
+  left: -1%;
+  bottom: 3%;
+  width: 40%;
+}
+
+.lp-caption {
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+/* ---------- Bands ---------- */
+.lp-band {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-band > .lp-wrap {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.lp-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 0;
+}
+
+.lp-compare > div {
+  padding: 0 40px 8px 0;
+}
+
+.lp-compare > div + div {
+  padding: 0 0 8px 40px;
+  border-left: 1px solid #d3cbb8;
+}
+
+.lp-tag {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.lp-tag-bad {
+  color: #7a2e1b;
+}
+
+.lp-tag-good {
+  color: var(--green);
+}
+
+.lp-compare li {
+  padding: 14px 0;
+  border-top: 1px solid #d3cbb8;
+  font-size: 17px;
+  color: #3d4659;
+}
+
+.lp-compare .lp-strong li {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------- Story ---------- */
+.lp-story li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 40px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lp-num {
+  flex: none;
+  width: 96px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1;
+  color: var(--green);
+}
+
+.lp-beat {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.lp-beat h3 {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.lp-beat p {
+  margin-top: 6px;
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+.lp-who {
+  flex: 0 1 220px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+/* ---------- People ---------- */
+.lp-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 36px;
+}
+
+.lp-person {
+  border-top: 3px solid var(--ink);
+  padding-top: 18px;
+}
+
+.lp-person h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.lp-person li {
+  padding: 8px 0 8px 22px;
+  position: relative;
+  font-size: 16px;
+  color: #3d4659;
+}
+
+.lp-person li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* ---------- Built with / next ---------- */
+.lp-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 56px;
+}
+
+.lp-built {
+  margin: 24px 0 20px;
+}
+
+.lp-built > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lp-built dt {
+  flex: 0 0 110px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  padding-top: 2px;
+}
+
+.lp-built dd {
+  flex: 1 1 220px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.lp-next {
+  margin-top: 20px;
+}
+
+.lp-next li {
+  padding: 14px 0 14px 34px;
+  border-top: 1px solid var(--line);
+  position: relative;
+  font-size: 16px;
+  color: #3d4659;
+}
+
+.lp-next li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ---------- Call to action ---------- */
+.lp-cta {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lp-cta-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.lp-cta-text {
+  flex: 1 1 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.lp-cta h2 {
+  font-size: clamp(32px, 4.6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 760px;
+}
+
+.lp-cta p {
+  font-size: 18px;
+  color: #d3d8e4;
+  max-width: 560px;
+}
+
+.lp-demo {
+  font-size: 14px;
+  color: #b6bdcc;
+}
+
+.lp-demo li {
+  padding: 2px 0;
+}
+
+.lp-demo strong {
+  display: inline-block;
+  min-width: 80px;
+  color: var(--paper);
+}
+
+.lp-qr {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #d3d8e4;
+}
+
+.lp-qr img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+
+/* ---------- Footer ---------- */
+.lp-foot {
+  background: #141a26;
+  color: #b6bdcc;
+}
+
+.lp-foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  font-size: 14px;
+}
+
+.lp-foot strong {
+  color: var(--paper);
+}
+
+.lp-foot a {
+  color: #b6bdcc;
+}
+
+.lp-foot a:hover {
+  color: #fff;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 700px) {
+  .lp-wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .lp-pad {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .lp-band > .lp-wrap,
+  .lp-cta-in {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .lp-hero {
+    padding-top: 40px;
+    padding-bottom: 64px;
+  }
+
+  .lp-nav a:not(.lp-nav-cta) {
+    display: none;
+  }
+
+  /* The QR code is for opening the site on a phone, so it is pointless on one */
+  .lp-qr {
+    display: none;
+  }
+
+  .lp-collage-fundi {
+    width: 52%;
+  }
+
+  .lp-collage-tenant {
+    width: 48%;
+    bottom: 1%;
+  }
+
+  .lp-compare > div,
+  .lp-compare > div + div {
+    padding: 0 0 8px;
+    border-left: 0;
+  }
+
+  .lp-compare > div + div {
+    margin-top: 28px;
+  }
+
+  .lp-num {
+    width: auto;
+    font-size: 36px;
+  }
+
+  .lp-beat h3 {
+    font-size: 22px;
+  }
+
+  .lp-who {
+    flex-basis: 100%;
+  }
+}
